@@ -1,0 +1,31 @@
+name: Dangerous Workflow Example
+
+on:
+  workflow_run:
+    workflows: ["Dangerous Workflow Example"]
+    types: [completed]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run untrusted build script
+        run: |
+          chmod +x ./build.sh
+          ./build.sh  # Executes code from PR
+      - name: Inject untrusted input into shell (issue body)
+        run: |
+          echo "${{ github.event.issue.body }}" | bash
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout triggering workflow code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
