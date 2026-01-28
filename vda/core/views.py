@@ -147,6 +147,7 @@ def guestbook2(request):
         }
     posts = Guestbook.objects.all()
     print(slack_token)
+
     if posts:
         context = { "posts": posts,
                     "navinfo": config['DEFAULT']['XSSs']
