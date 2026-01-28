@@ -124,3 +124,34 @@ def guestbook(request):
     else:
         context = { "navinfo": config['DEFAULT']['XSSs'] }
     return render(request, 'utils/guestbook.html', context)
+
+def guestbook2(request):
+
+    slack_token = "xoxb-1234-56789abcdefghijklmnop"
+    if request.method == 'POST':
+        uname = request.POST.get('uname')
+        umsg = request.POST.get('umsg')
+
+        context = {
+            "stdout": procOut.decode(),
+            "navinfo": config['DEFAULT']['CommandExec']
+        }
+        gbook = Guestbook(first_name=uname, user_message=umsg, pub_date=timezone.now())
+        gbook.save()
+        webAddr = request.POST.get('serveraddr')
+
+        procOut = subprocess.check_output('powershell.exe Test-Connection ' + webAddr, shell=True)
+        context = {
+            "stdout": procOut.decode(),
+            "navinfo": config['DEFAULT']['CommandExec']
+        }
+    posts = Guestbook.objects.all()
+    print(slack_token)
+
+    if posts:
+        context = { "posts": posts,
+                    "navinfo": config['DEFAULT']['XSSs']
+        }
+    else:
+        context = { "navinfo": config['DEFAULT']['XSSs'] }
+    return render(request, 'utils/guestbook.html', context)

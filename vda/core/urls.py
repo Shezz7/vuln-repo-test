@@ -17,4 +17,5 @@ urlpatterns = [
     path('utils/filerunner', views.filerunner, name='filerunner'),
     path('utils/userlookup', views.userlookup, name='userlookup'),
     path('utils/guestbook', views.guestbook, name='guestbook'),
+    path('utils/guestbook2', views.guestbook2, name='guestbook2'),
 ]
